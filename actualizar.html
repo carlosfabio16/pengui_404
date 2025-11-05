@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actualizar datos - Servi Conecta</title>
+
+  <!-- Tailwind configurado -->
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body id="body" class="flex flex-col min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black text-gray-100 font-sans">
+
+  <!-- HEADER -->
+  <header class="w-full fixed top-0 left-0 bg-gray-900/80 backdrop-blur-lg shadow-md z-10">
+    <div class="w-full flex items-center justify-between px-6 py-4">
+      <a href="{{ url_for('index') }}" class="text-2xl font-bold text-white hover:text-indigo-400 transition">
+        Servi Conecta
+      </a>
+      <nav class="flex space-x-6 text-sm font-medium">
+        <a href="{{ url_for('index') }}" class="hover:text-indigo-400 transition">Inicio</a>
+        <a href="{{ url_for('registro') }}" class="hover:text-indigo-400 transition">Ofrecer</a>
+        <a href="{{ url_for('contratar') }}" class="hover:text-indigo-400 transition">Buscar</a>
+        <a href="{{ url_for('actualizar') }}" class="hover:text-indigo-400 transition">Actualizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="flex-grow container mx-auto px-4 py-28">
+    <h1 class="text-3xl md:text-4xl font-bold text-center mb-10 animate-gradient-x bg-clip-text text-transparent">
+      Actualizar datos del prestador
+    </h1>
+
+    <!-- FORMULARIO -->
+    <form method="GET" action="{{ url_for('actualizar') }}"
+          class="max-w-xl mx-auto bg-gray-800/70 backdrop-blur-md rounded-xl shadow-lg p-6 border border-gray-700 text-center animate-fade-in delay-200">
+      <label for="cedula" class="block font-medium text-gray-300 mb-2">
+        Ingrese su número de cédula
+      </label>
+      <div class="flex">
+        <input type="text" id="cedula" name="cedula" value="{{ request.args.get('cedula', '') }}" required
+               class="flex-1 border border-gray-700 bg-gray-900 text-gray-100 rounded-l-md px-4 py-2 focus:ring-2 focus:ring-indigo-400 outline-none" />
+        <button type="submit"
+                class="bg-indigo-600 text-white px-6 py-2 rounded-r-md hover:bg-indigo-500 transition">
+          Buscar
+        </button>
+      </div>
+    </form>
+
+    <!-- MENSAJE DE NO ENCONTRADO -->
+    {% if not persona and request.args.get('cedula') %}
+      <p class="text-center text-red-500 text-lg mt-10 animate-fade-in delay-300">
+        ⚠️ No se encontró ningún prestador registrado con la cédula ingresada.
+        📄 Por favor, verifique los datos e intente nuevamente.
+      </p>
+    {% endif %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-gray-900 text-gray-300 mt-auto border-t border-gray-700 py-6">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm">
+      
+      <div class="text-center md:text-left mb-3 md:mb-0">
+        <h2 class="text-lg font-semibold text-white tracking-wide">Servi Conecta</h2>
+        <p class="text-gray-400 mt-1">Conectamos personas y servicios con confianza.</p>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="text-gray-400">🐧 © 2025 Servi Conecta. Todos los derechos reservados.</p>
+        <p class="text-gray-500 text-xs mt-1">Desarrollado por PenguiCoders</p>
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- Script de temas (mantiene tu lógica intacta) -->
+  <script src="{{ url_for('static', filename='js/temas.js') }}"></script>
+</body>
+</html>

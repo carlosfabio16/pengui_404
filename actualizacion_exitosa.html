@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actualización exitosa - Servi Conecta</title>
+
+  <!-- Tailwind con dark mode -->
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 🎨 Estilos globales -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body id="body"
+  class="flex flex-col min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black text-gray-100 transition-all duration-700 ease-in-out font-sans">
+
+  <!-- HEADER -->
+  <header
+    class="w-full fixed top-0 left-0 bg-white/90 dark:bg-gray-900/80 backdrop-blur-lg shadow-md z-10 transition-all duration-500 ease-in-out">
+    <div class="w-full flex items-center justify-between px-6 py-4">
+      <a href="{{ url_for('index') }}" class="text-xl font-bold animate-gradient-x">
+        Servi Conecta
+      </a>
+      <nav class="flex space-x-6 text-sm font-medium">
+        <a href="{{ url_for('index') }}" class="hover:text-indigo-400 transition-colors">Inicio</a>
+        <a href="{{ url_for('registro') }}" class="hover:text-indigo-400 transition-colors">Ofrecer</a>
+        <a href="{{ url_for('contratar') }}" class="hover:text-indigo-400 transition-colors">Buscar</a>
+        <a href="{{ url_for('actualizar') }}" class="hover:text-indigo-400 transition-colors">Actualizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MENSAJE PRINCIPAL -->
+  <main class="flex-grow flex flex-col justify-center items-center text-center px-4 py-24 animate-fade-in delay-100">
+    <h1
+      class="text-4xl font-bold text-green-400 mb-4 animate-slide-up delay-200">
+      ¡Datos actualizados con éxito!
+    </h1>
+    <p class="text-gray-300 text-lg mb-10 animate-slide-up delay-300">
+      Tus datos se han modificado correctamente en el sistema.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="animate-fade-in delay-400">
+      <button type="button"
+        class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shadow-md">
+        Volver al inicio
+      </button>
+    </a>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-gray-900 text-gray-300 mt-auto border-t border-gray-700 py-6">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm">
+      
+      <div class="text-center md:text-left mb-3 md:mb-0">
+        <h2 class="text-lg font-semibold text-white tracking-wide">Servi Conecta</h2>
+        <p class="text-gray-400 mt-1">Conectamos personas y servicios con confianza.</p>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="text-gray-400">🐧 © 2025 Servi Conecta. Todos los derechos reservados.</p>
+        <p class="text-gray-500 text-xs mt-1">Desarrollado por PenguiCoders</p>
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="{{ url_for('static', filename='js/temas.js') }}"></script>
+</body>
+</html>

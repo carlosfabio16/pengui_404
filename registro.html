@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registro de proveedor - Servi Conecta</title>
+
+  <!-- Tailwind -->
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body id="body" class="flex flex-col min-h-screen animate-fade-in">
+
+<!-- HEADER -->
+<header class="w-full fixed top-0 left-0 bg-black/70 text-white shadow-md z-10 backdrop-blur-lg">
+  <div class="w-full flex items-center justify-between px-6 py-4">
+    <a href="{{ url_for('index') }}" class="text-2xl font-bold animate-gradient-x">
+      Servi Conecta
+    </a>
+    <nav class="flex space-x-6 text-sm font-medium">
+      <a href="{{ url_for('index') }}" class="hover:text-gray-300 transition-colors">Inicio</a>
+      <a href="{{ url_for('registro') }}" class="hover:text-gray-300 transition-colors">Ofrecer</a>
+      <a href="{{ url_for('contratar') }}" class="hover:text-gray-300 transition-colors">Buscar</a>
+      <a href="{{ url_for('actualizar') }}" class="hover:text-gray-300 transition-colors">Actualizar</a>
+    </nav>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<main class="flex-grow container mx-auto px-4 py-28">
+  <h1 class="text-3xl md:text-4xl font-bold text-center mb-10 animate-gradient-x">
+    Registro de Proveedor
+  </h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        {% if category == 'error' %}
+          <div class="max-w-2xl mx-auto mb-6 p-4 rounded-md bg-red-100 text-red-700 border border-red-300 animate-slide-up" role="alert">
+            <p class="font-medium">¡Error!</p>
+            <p>{{ message }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data" action="{{ url_for('registro') }}" 
+        class="max-w-2xl mx-auto bg-gray-900/80 shadow-lg rounded-2xl p-8 space-y-6 border border-gray-700 backdrop-blur-md animate-slide-up">
+
+    <div>
+      <label for="cedula" class="block font-medium text-gray-200 mb-1">Cédula</label>
+      <input type="text" id="cedula" name="cedula" required
+             class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="nombres" class="block font-medium text-gray-200 mb-1">Nombres</label>
+        <input type="text" id="nombres" name="nombres" required
+               class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+      </div>
+      <div>
+        <label for="apellidos" class="block font-medium text-gray-200 mb-1">Apellidos</label>
+        <input type="text" id="apellidos" name="apellidos" required
+               class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+      </div>
+    </div>
+
+    <div>
+      <label for="fecha_nac" class="block font-medium text-gray-200 mb-1">Fecha de nacimiento</label>
+      <input type="date" id="fecha_nac" name="fecha_nac"
+             class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="ciudad" class="block font-medium text-gray-200 mb-1">Ciudad</label>
+        <select id="ciudad" name="ciudad" required
+                class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400">
+          <option value="" disabled selected>Seleccione una ciudad</option>
+          {% for c in ciudades %}
+            <option value="{{ c.nombre }}">{{ c.nombre }}</option>
+          {% endfor %}
+          <option value="nueva">Agregar nueva ciudad...</option>
+        </select>
+    
+        <input type="text" id="nueva_ciudad" name="nueva_ciudad" placeholder="Ingrese nueva ciudad"
+               class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 mt-2 hidden focus:ring focus:ring-purple-400" />
+      </div>
+    
+      <div>
+        <label for="servicio" class="block font-medium text-gray-200 mb-1">Servicio</label>
+        <select id="servicio" name="servicio" required
+                class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400">
+          <option value="" disabled selected>Seleccione un servicio</option>
+          {% for s in servicios %}
+            <option value="{{ s.nombre }}">{{ s.nombre }}</option>
+          {% endfor %}
+          <option value="nuevo">Agregar nuevo servicio...</option>
+        </select>
+    
+        <input type="text" id="nuevo_servicio" name="nuevo_servicio" placeholder="Ingrese nuevo servicio"
+               class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 mt-2 hidden focus:ring focus:ring-purple-400" />
+      </div>
+    </div>
+    
+    <div>
+      <label for="telefono" class="block font-medium text-gray-200 mb-1">Teléfono (WhatsApp)</label>
+      <input type="text" id="telefono" name="telefono" required placeholder="Ej: 595981234567"
+             class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+      <p class="text-xs text-gray-400 mt-1">Incluye el código de país sin signos (+ ni espacios).</p>
+    </div>
+
+    <div>
+      <label for="descripcion" class="block font-medium text-gray-200 mb-1">Descripción del servicio</label>
+      <textarea id="descripcion" name="descripcion" rows="3"
+                class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400"></textarea>
+    </div>
+
+    <div>
+      <label for="foto" class="block font-medium text-gray-200 mb-1">Foto de perfil</label>
+      <input type="file" id="foto" name="foto" accept="image/*"
+             class="w-full border border-gray-600 bg-gray-800 text-gray-100 rounded-md px-4 py-2 focus:ring focus:ring-purple-400" />
+    </div>
+
+    <div class="text-center">
+      <button type="submit"
+              class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-md font-medium hover:scale-105 transition-transform">
+        Registrar
+      </button>
+    </div>
+  </form>
+</main>
+
+<!-- FOOTER -->
+<footer class="w-full text-center py-4 bg-black/70 text-gray-400 border-t border-gray-800 mt-auto text-sm backdrop-blur-md">
+  <p>&copy; 2025 Servi Conecta</p>
+</footer>
+
+<!-- Scripts -->
+<script src="{{ url_for('static', filename='js/temas.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function manejarSelector(selectId, inputId) {
+      const selectElement = document.getElementById(selectId);
+      const inputElement = document.getElementById(inputId);
+      if (!selectElement || !inputElement) return;
+
+      selectElement.addEventListener('change', function() {
+        if (this.value === 'nueva' || this.value === 'nuevo') {
+          inputElement.classList.remove('hidden');
+          inputElement.setAttribute('required', 'required');
+        } else {
+          inputElement.classList.add('hidden');
+          inputElement.removeAttribute('required');
+          inputElement.value = '';
+        }
+      });
+    }
+
+    manejarSelector('ciudad', 'nueva_ciudad');
+    manejarSelector('servicio', 'nuevo_servicio');
+  });
+</script>
+</body>
+</html>
